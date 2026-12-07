@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://learning-management-system-nu-rose.vercel.app/sitemap.xml",
+    sitemap: "https://learning-management-system-app-wc7b.netlify.app/sitemap.xml",
   };
 }
 

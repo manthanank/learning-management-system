@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://learning-management-system-lac-rho.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://learning-management-system-app-wc7b.netlify.app"),
   title: "SYNAPSE Academy | Staff Engineering Masterclasses",
   description:
     "Industrial masterclasses in Next.js 15, distributed systems in Rust, production AI RAG agents, and cloud Kubernetes. Simulated Mux 4K streaming and cryptographic certification.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "SYNAPSE Academy | Staff Engineering",
     description: "Production architectural masterclasses with Mux 4K streaming and verifiable certifications.",
     type: "website",
-    url: "https://learning-management-system-lac-rho.vercel.app",
+    url: "https://learning-management-system-app-wc7b.netlify.app",
     siteName: "SYNAPSE Academy",
   },
   twitter: {
@@ -48,7 +48,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     name: "SYNAPSE Academy",
-    url: "https://learning-management-system-lac-rho.vercel.app",
+    url: "https://learning-management-system-app-wc7b.netlify.app",
     description: "Staff engineering masterclasses in Next.js 15, distributed Rust, and AI agents.",
     offers: {
       "@type": "Offer",
