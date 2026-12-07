@@ -121,6 +121,49 @@ export async function POST(request: Request) {
 
     serverCourses = [newCourse, ...serverCourses];
 
+    if (isDatabaseConfigured()) {
+      try {
+        const parsedDuration = parseInt(String(newCourse.duration), 10) || 12;
+        await prisma.course.create({
+          data: {
+            id: newCourse.id,
+            title: newCourse.title,
+            slug: `${newCourse.slug}-${Date.now()}`,
+            subtitle: newCourse.subtitle,
+            description: body.description || newCourse.subtitle || newCourse.title,
+            thumbnail: newCourse.thumbnail,
+            instructorName: newCourse.instructor.name,
+            instructorBio: newCourse.instructor.role,
+            level: String(newCourse.level).toUpperCase(),
+            durationHours: parsedDuration,
+            rating: newCourse.rating,
+            studentsCount: newCourse.studentsCount,
+            price: newCourse.price,
+            ...(newCourse.modules.length > 0
+              ? {
+                  modules: {
+                    create: newCourse.modules.map((m, idx) => ({
+                      title: m.title,
+                      order: idx + 1,
+                      lessons: {
+                        create: (m.lessons || []).map((l, lIdx) => ({
+                          title: l.title,
+                          durationMinutes: Number(l.videoMinutes) || 15,
+                          videoUrl: l.videoUrl || "https://cdn.example.com/lesson.mp4",
+                          order: lIdx + 1,
+                        })),
+                      },
+                    })),
+                  },
+                }
+              : {}),
+          },
+        });
+      } catch (dbErr) {
+        console.warn("[Courses API] Database create error, stored in memory:", (dbErr as Error).message);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       message: "Course curriculum published",
